@@ -1,0 +1,13 @@
+spring:
+  flyway:
+    locations:
+      - classpath:db/migration/common
+      - classpath:db/migration/{vendor}
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:false}
