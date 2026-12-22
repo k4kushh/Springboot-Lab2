@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: homerepair-postgres
+    environment:
+      POSTGRES_DB: homerepair
+      POSTGRES_USER: ${POSTGRES_USER:-homerepair}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-homerepair}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-homerepair} -d homerepair"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: homerepair-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/homerepair
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-homerepair}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-homerepair}
+      JWT_SECRET: ${JWT_SECRET:-aG9tZS1yZXBhaXItc2VydmljZS1odWItZGV2LXNlY3JldC1rZXktY2hhbmdlLWluLXByb2QtMjAyNg==}
+      APP_UPLOAD_DIR: /app/uploads
+      APP_SEED_ENABLED: ${APP_SEED_ENABLED:-true}
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  postgres_data:
+  uploads_data:

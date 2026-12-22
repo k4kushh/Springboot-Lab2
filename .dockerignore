@@ -1,0 +1,10 @@
+target/
+uploads/
+.git/
+.github/
+.gitignore
+postman/
+README.md
+*.md
+*.log
+.env

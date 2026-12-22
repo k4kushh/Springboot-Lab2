@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:homerepair_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: true
+    locations:
+      - classpath:db/migration/common
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci1ob21lLXJlcGFpci1zZXJ2aWNlLWh1Yi1pbnRlZ3JhdGlvbi10ZXN0cw==
+    expiration-seconds: 3600
+  upload:
+    dir: ./target/test-uploads
+    max-bytes: 5242880
+  seed:
+    enabled: false
+
+logging:
+  level:
+    com.homerepair.hub: DEBUG
+    org.hibernate.SQL: WARN
