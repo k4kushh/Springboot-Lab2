@@ -2,9 +2,6 @@
 
 Spring Boot REST API for connecting homeowners with local service providers: post repair requests, collect and compare quotes, book one provider atomically, upload photos, track job progress, and receive in-app notifications.
 
-> [!NOTE]
-> **Synthetic Git History Notice:** All project files in this repository were originally created on **December 22, 2026 (IST)**. The commit history on `main` uses simulated timestamps for the first two commits (`2026-12-20 14:43 IST` and `2026-12-21 20:09 IST`) for testing and demonstration purposes only; these timestamps do **not** represent actual historical development dates.
-
 ## Key Behavior
 
 - **Auth & ownership**: Stateless JWT (`CUSTOMER`, `PROVIDER`) with role checks and service-layer ownership enforcement.
